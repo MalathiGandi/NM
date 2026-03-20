@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Greatest Love</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="stars"></div>
+        <div class="hearts"></div>
+        
+        <section class="intro">
+            <div class="intro-content">
+                <h1 class="fade-in">To the one who makes my heart skip a beat</h1>
+                <p class="fade-in-delay">Every moment with you feels like a beautiful dream</p>
+                <button class="continue-btn fade-in-delay-2" onclick="scrollToProposal()">Begin Our Story</button>
+            </div>
+        </section>
+
+        <section class="proposal" id="proposal">
+            <div class="proposal-content">
+                <div class="quote-carousel">
+                    <div class="quote active">
+                        <p>"You are my today and all of my tomorrows."</p>
+                        <span>- Leo Christopher</span>
+                    </div>
+                    <div class="quote">
+                        <p>"In all the world, there is no heart for me like yours."</p>
+                        <span>- Maya Angelou</span>
+                    </div>
+                    <div class="quote">
+                        <p>"I have found the one whom my soul loves."</p>
+                        <span>- Song of Solomon 3:4</span>
+                    </div>
+                    <div class="quote">
+                        <p>"You are my sunshine in the storm of life."</p>
+                        <span>- Anonymous</span>
+                    </div>
+                </div>
+
+                <div class="memories">
+                    <h2>Our Journey Together</h2>
+                    <div class="memory-timeline">
+                        <div class="memory-item">
+                            <div class="memory-date">The Day We Met</div>
+                            <div class="memory-text">When our eyes first met, time stood still</div>
+                        </div>
+                        <div class="memory-item">
+                            <div class="memory-date">Our First Date</div>
+                            <div class="memory-text">Nervous laughter and endless conversation</div>
+                        </div>
+                        <div class="memory-item">
+                            <div class="memory-date">Falling in Love</div>
+                            <div class="memory-text">When I knew you were my forever</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="the-question">
+                    <h2 class="question-text">I have something important to ask you...</h2>
+                    <div class="proposal-box">
+                        <p class="proposal-message">You make every day brighter, every moment meaningful, and every dream possible. You are my best friend, my confidant, and the love of my life.</p>
+                        <p class="proposal-message">Will you marry me?</p>
+                        <div class="response-buttons">
+                            <button class="yes-btn" onclick="handleYes()">Yes!</button>
+                            <button class="no-btn" onclick="handleNo()">No</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="celebration" id="celebration" style="display: none;">
+                    <h2>🎉 We're Getting Married! 🎉</h2>
+                    <div class="celebration-message">
+                        <p>This is the happiest moment of my life!</p>
+                        <p>I can't wait to spend forever with you!</p>
+                        <p>You've made me the luckiest person in the world!</p>
+                    </div>
+                    <div class="fireworks"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

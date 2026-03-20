@@ -1,0 +1,549 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Animated Background */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars::before,
+.stars::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 
+        100px 100px white, 200px 150px white, 300px 50px white,
+        400px 200px white, 500px 100px white, 600px 250px white,
+        700px 150px white, 800px 300px white, 900px 200px white,
+        1000px 100px white, 1100px 250px white, 1200px 150px white,
+        150px 300px white, 250px 400px white, 350px 350px white,
+        450px 450px white, 550px 400px white, 650px 500px white,
+        750px 450px white, 850px 550px white, 950px 500px white,
+        1050px 400px white, 1150px 550px white, 1250px 450px white;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 182, 193, 0.8);
+    transform: rotate(45deg);
+    animation: float 6s infinite ease-in-out;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 182, 193, 0.8);
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: -10px;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Intro Section */
+.intro {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.intro-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.intro-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.continue-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.continue-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 1.5s ease-in;
+}
+
+.fade-in-delay {
+    animation: fadeIn 1.5s ease-in 0.5s both;
+}
+
+.fade-in-delay-2 {
+    animation: fadeIn 1.5s ease-in 1s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Proposal Section */
+.proposal {
+    min-height: 100vh;
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.proposal-content {
+    text-align: center;
+}
+
+/* Quote Carousel */
+.quote-carousel {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 60px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quote {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    text-align: center;
+}
+
+.quote.active {
+    opacity: 1;
+}
+
+.quote p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.quote span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* Memories Timeline */
+.memories {
+    margin-bottom: 60px;
+}
+
+.memories h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.memory-timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.memory-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    flex: 1;
+    min-width: 250px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.memory-item:hover {
+    transform: translateY(-5px);
+}
+
+.memory-date {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #ff8e8e;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.memory-text {
+    color: white;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* The Question */
+.the-question {
+    margin-bottom: 60px;
+}
+
+.question-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.proposal-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.proposal-message {
+    font-size: 1.2rem;
+    color: white;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.response-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.yes-btn, .no-btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.yes-btn {
+    background: linear-gradient(45deg, #4CAF50, #66BB6A);
+    color: white;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.yes-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.no-btn {
+    background: linear-gradient(45deg, #f44336, #ef5350);
+    color: white;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.no-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+}
+
+/* Celebration */
+.celebration {
+    text-align: center;
+    padding: 40px;
+}
+
+.celebration h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.celebration-message p {
+    font-size: 1.3rem;
+    color: white;
+    margin-bottom: 15px;
+    font-weight: 300;
+}
+
+.fireworks {
+    position: relative;
+    height: 200px;
+    margin-top: 40px;
+}
+
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: firework 2s ease-out forwards;
+}
+
+@keyframes firework {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .intro-content h1 {
+        font-size: 2.5rem;
+        margin: 0 20px;
+    }
+    
+    .intro-content p {
+        font-size: 1.1rem;
+        margin: 0 20px;
+    }
+    
+    .quote p {
+        font-size: 1.5rem;
+    }
+    
+    .memory-timeline {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .memory-item {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .response-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .yes-btn, .no-btn {
+        width: 200px;
+    }
+    
+    .question-text {
+        font-size: 2rem;
+        margin: 0 20px;
+    }
+    
+    .celebration h2 {
+        font-size: 2.5rem;
+    }
+    
+    .proposal-box {
+        margin: 0 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-content h1 {
+        font-size: 1.8rem;
+        margin: 0 15px;
+    }
+    
+    .intro-content p {
+        font-size: 1rem;
+        margin: 0 15px;
+    }
+    
+    .continue-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+    
+    .quote-carousel {
+        padding: 20px 15px;
+        height: 140px;
+        margin: 0 15px;
+    }
+    
+    .quote p {
+        font-size: 1.2rem;
+    }
+    
+    .quote span {
+        font-size: 0.9rem;
+    }
+    
+    .memories h2 {
+        font-size: 2rem;
+        margin: 0 15px;
+    }
+    
+    .memory-item {
+        padding: 20px;
+        margin: 0 15px;
+    }
+    
+    .memory-date {
+        font-size: 1.3rem;
+    }
+    
+    .memory-text {
+        font-size: 0.9rem;
+    }
+    
+    .proposal-box {
+        padding: 25px 20px;
+        margin: 0 15px;
+    }
+    
+    .proposal-message {
+        font-size: 1.1rem;
+    }
+    
+    .yes-btn, .no-btn {
+        padding: 12px 35px;
+        font-size: 1rem;
+        width: 180px;
+    }
+    
+    .celebration {
+        padding: 20px 15px;
+    }
+    
+    .celebration h2 {
+        font-size: 2rem;
+    }
+    
+    .celebration-message p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .intro-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .quote p {
+        font-size: 1.1rem;
+    }
+    
+    .memories h2 {
+        font-size: 1.8rem;
+    }
+    
+    .question-text {
+        font-size: 1.6rem;
+    }
+    
+    .celebration h2 {
+        font-size: 1.8rem;
+    }
+}
